@@ -13,6 +13,12 @@ This example project includes:
 - TypeScript integration tests using `mocha` and ethers.js
 - Examples demonstrating how to connect to different types of networks, including locally simulating OP mainnet.
 
+## Deployed Contracts (Sepolia Testnet)
+
+| Contract | Address                                      | Explorer                                                                                             |
+| :------- | :------------------------------------------- | :--------------------------------------------------------------------------------------------------- |
+| Counter  | `0x59A1a623a04C09Ddb8A31fd0F278d7a31F2b730b` | [View on Etherscan](https://sepolia.etherscan.io/address/0x59A1a623a04C09Ddb8A31fd0F278d7a31F2b730b) |
+
 ## Usage
 
 ### Running Tests
@@ -37,7 +43,13 @@ This project includes an example Ignition module to deploy the contract. You can
 To run the deployment to a local chain:
 
 ```shell
-npx hardhat ignition deploy ignition/modules/Counter.ts
+npx hardhat ignition deploy ignition/modules/<ContractBuildModuleName>.ts
+```
+
+see the `<ContractBuildModuleName>` [here.](./ignition/modules/) for example:
+
+```shell
+npx npx hardhat ignition deploy ignition/modules/Counter.ts
 ```
 
 To run the deployment to Sepolia, you need an account with funds to send the transaction. The provided Hardhat configuration includes a Configuration Variable called `SEPOLIA_PRIVATE_KEY`, which you can use to set the private key of the account you want to use.
@@ -47,10 +59,16 @@ You can set the `SEPOLIA_PRIVATE_KEY` variable using the `hardhat-keystore` plug
 To set the `SEPOLIA_PRIVATE_KEY` config variable using `hardhat-keystore`:
 
 ```shell
-npx hardhat keystore set SEPOLIA_PRIVATE_KEY
+npx hardhat keystore set SEPOLIA_PRIVATE_KEY --force
 ```
 
 After setting the variable, you can run the deployment with the Sepolia network:
+
+```shell
+npx hardhat ignition deploy --network sepolia ignition/modules/<ContractBuildModuleName>.ts
+```
+
+see the `<ContractBuildModuleName>` [here.](./ignition/modules/) for example:
 
 ```shell
 npx hardhat ignition deploy --network sepolia ignition/modules/Counter.ts

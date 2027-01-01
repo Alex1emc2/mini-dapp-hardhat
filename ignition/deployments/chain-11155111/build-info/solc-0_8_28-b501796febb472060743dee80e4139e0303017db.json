@@ -1,14 +1,14 @@
 {
   "_format": "hh3-sol-build-info-1",
-  "id": "solc-0_8_28-23436571dba3d7cb4b84ea724010216294fbfd0d",
+  "id": "solc-0_8_28-b501796febb472060743dee80e4139e0303017db",
   "solcVersion": "0.8.28",
   "solcLongVersion": "0.8.28+commit.7893614a",
   "compilerType": "solc",
   "toolVersions": {
-    "hardhat": "3.11.1"
+    "hardhat": "3.25.0"
   },
   "userSourceNameMap": {
-    "contracts/Voting.sol": "project/contracts/Voting.sol"
+    "contracts/Counter.sol": "project/contracts/Counter.sol"
   },
   "input": {
     "language": "Solidity",
@@ -41,8 +41,8 @@
       "remappings": []
     },
     "sources": {
-      "project/contracts/Voting.sol": {
-        "content": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.28;\n\n\ncontract Voting {\n  mapping(string => uint256) public votes;\n  mapping (address => bool) hasVoted;\n  string[] public candidates;\n\n  constructor (string[] memory _candidates) {\n    candidates = _candidates;\n  }\n\n  function vote(string memory candidate) public {\n    require(!hasVoted[msg.sender], \"You already voted\");\n    hasVoted[msg.sender] = true;\n    votes[candidate] += 1;\n  }\n\n  function getVotes(string memory candidate) public view returns (uint256) {\n    return votes[candidate];\n  }\n\n  function getAllCandidates() public view returns (string[] memory) {\n    return candidates;\n  }\n}"
+      "project/contracts/Counter.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.23;\r\n\r\n\r\ncontract Counter {\r\n    uint256 public count;\r\n\r\n    function addCount(uint256 amount) public {\r\n        count += amount;\r\n    }\r\n\r\n    function decreament(uint256 amount) public {\r\n        require(count >= amount, \"The counter can't under 0\");\r\n        count -= amount;\r\n    }\r\n\r\n    function reset() public {\r\n        count = 0;\r\n    }\r\n}\r\n"
       }
     }
   }
