@@ -1,0 +1,49 @@
+{
+  "_format": "hh3-sol-build-info-1",
+  "id": "solc-0_8_28-257488ec1f32d1e52135dafd965d1c09c25a5779",
+  "solcVersion": "0.8.28",
+  "solcLongVersion": "0.8.28+commit.7893614a",
+  "compilerType": "solc",
+  "toolVersions": {
+    "hardhat": "3.25.0"
+  },
+  "userSourceNameMap": {
+    "contracts/TokenV2.sol": "project/contracts/TokenV2.sol"
+  },
+  "input": {
+    "language": "Solidity",
+    "settings": {
+      "evmVersion": "cancun",
+      "optimizer": {
+        "enabled": true,
+        "runs": 200
+      },
+      "outputSelection": {
+        "*": {
+          "": [
+            "ast"
+          ],
+          "*": [
+            "abi",
+            "evm.bytecode.linkReferences",
+            "evm.bytecode.object",
+            "evm.bytecode.opcodes",
+            "evm.bytecode.sourceMap",
+            "evm.deployedBytecode.immutableReferences",
+            "evm.deployedBytecode.linkReferences",
+            "evm.deployedBytecode.object",
+            "evm.deployedBytecode.opcodes",
+            "evm.deployedBytecode.sourceMap",
+            "evm.methodIdentifiers"
+          ]
+        }
+      },
+      "remappings": []
+    },
+    "sources": {
+      "project/contracts/TokenV2.sol": {
+        "content": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.28;\n\n/// @title TokenV2 — minimal ERC-20\n/// @notice Spesifikasi ada di test/TokenV2.ts. Referensi aturan: https://eips.ethereum.org/EIPS/eip-20\ncontract TokenV2 {\n    // ---------------- Events (EIP-20) ----------------\n    event Transfer(address indexed from, address indexed to, uint256 value);\n    event Approval(address indexed owner, address indexed spender, uint256 value);\n\n    // ---------------- Metadata (EIP-20 opsional, tapi standar) ----------------\n    string public constant name = \"TokenV2\";\n    string public constant symbol = \"TKN\";\n    uint8 public constant decimals = 18;\n\n    // ---------------- State ----------------\n    uint256 public totalSupply;\n    mapping(address => uint256) public balanceOf;\n    mapping(address => mapping(address => uint256)) public allowance;\n\n    /// @param initialSupply jumlah token awal (unit terkecil), semuanya masuk ke msg.sender\n    constructor(uint256 initialSupply) {\n        totalSupply = initialSupply;\n        balanceOf[msg.sender] = initialSupply;\n\n        emit Transfer(address(0), msg.sender, initialSupply);\n    }\n\n    /// @notice pindah token dari msg.sender ke `to`.\n    ///         Revert: \"Zero address\" kalau to == 0; \"Insufficient balance\" kalau saldo kurang.\n    function transfer(address to, uint256 amount) external returns (bool) {\n        require(to != address(0), \"Zero address\");\n        require(balanceOf[msg.sender] >= amount, \"Insufficient balance\");\n        balanceOf[msg.sender] -= amount;\n        balanceOf[to] += amount;\n\n        emit Transfer(msg.sender, to, amount);\n        return true;\n    }\n\n    /// @notice kasih izin `spender` pakai token msg.sender sebanyak `amount`.\n    ///         TIDAK butuh saldo. Revert: \"Zero address\" kalau spender == 0.\n    ///         Nilai baru MENIMPA allowance lama.\n    function approve(address spender, uint256 amount) external returns (bool) {\n        require(spender != address(0), \"Zero address\");\n        allowance[msg.sender][spender] = amount;\n\n        emit Approval(msg.sender, spender, amount);\n        return true;\n    }\n\n    /// @notice pindah token dari `from` (yang sudah approve msg.sender) ke `to`.\n    ///         Revert: \"Zero address\" kalau to == 0; \"Insufficient allowance\"; \"Insufficient balance\".\n    ///         Kurangi allowance (kecuali allowance == type(uint256).max), emit Approval + Transfer.\n    function transferFrom(address from, address to, uint256 amount) external returns (bool) {\n        require(to != address(0), \"Zero address\");\n        require(allowance[from][msg.sender] >= amount, \"Insufficient allowance\");\n        require(balanceOf[from] >= amount, \"Insufficient balance\");\n\n        if (allowance[from][msg.sender] != type(uint256).max) {\n            allowance[from][msg.sender] -= amount;\n        }\n        balanceOf[from] -= amount;\n        balanceOf[to] += amount;\n\n        emit Transfer(from, to, amount);\n        emit Approval(from, msg.sender, allowance[from][msg.sender]);\n        return true;\n    }\n}\n"
+      }
+    }
+  }
+}
