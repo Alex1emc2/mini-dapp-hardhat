@@ -1,0 +1,49 @@
+{
+  "_format": "hh3-sol-build-info-1",
+  "id": "solc-0_8_28-183f8c0356f81968a3096f3272188b198ad31042",
+  "solcVersion": "0.8.28",
+  "solcLongVersion": "0.8.28+commit.7893614a",
+  "compilerType": "solc",
+  "toolVersions": {
+    "hardhat": "3.25.0"
+  },
+  "userSourceNameMap": {
+    "contracts/Token.sol": "project/contracts/Token.sol"
+  },
+  "input": {
+    "language": "Solidity",
+    "settings": {
+      "evmVersion": "cancun",
+      "optimizer": {
+        "enabled": true,
+        "runs": 200
+      },
+      "outputSelection": {
+        "*": {
+          "": [
+            "ast"
+          ],
+          "*": [
+            "abi",
+            "evm.bytecode.linkReferences",
+            "evm.bytecode.object",
+            "evm.bytecode.opcodes",
+            "evm.bytecode.sourceMap",
+            "evm.deployedBytecode.immutableReferences",
+            "evm.deployedBytecode.linkReferences",
+            "evm.deployedBytecode.object",
+            "evm.deployedBytecode.opcodes",
+            "evm.deployedBytecode.sourceMap",
+            "evm.methodIdentifiers"
+          ]
+        }
+      },
+      "remappings": []
+    },
+    "sources": {
+      "project/contracts/Token.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.23;\r\n\r\n\r\ncontract Token {\r\n    event Transfer(address indexed from, address indexed to, uint256 count);\r\n    mapping(address => uint256) public token;\r\n    mapping(address => mapping(address => uint256)) public allowance;\r\n    \r\n    constructor (uint256 _initialSupply) {\r\n        token[msg.sender] = _initialSupply;\r\n    }\r\n\r\n\r\n    function getTokens(address people) public view returns (uint256) {\r\n        return token[people];\r\n    }\r\n\r\n    function approve(address spender, uint256 amount) public {\r\n        require(token[msg.sender] >= amount, \"You didn't have enough tokens to allowance!!\");\r\n        allowance[msg.sender][spender] = amount;\r\n    }\r\n\r\n    function transferFrom(address from, address to, uint256 amount) public {\r\n        require(allowance[from][msg.sender] >= amount, \"You didn't have enough tokens!!\");\r\n        require(token[from] >= amount, \"Owner didn't have enough tokens!!\");\r\n        allowance[from][msg.sender] -= amount;\r\n        token[to] += amount;\r\n        token[from] -= amount;\r\n\r\n        emit Transfer(from, to, amount);\r\n    }\r\n\r\n    function transfer(address recipient, uint256 count) public {\r\n        require(token[msg.sender] >= count, \"You didn't have enough tokens!!\");\r\n        token[recipient] += count;\r\n        token[msg.sender] -= count;\r\n\r\n        emit Transfer(msg.sender, recipient, count);\r\n    }\r\n}"
+      }
+    }
+  }
+}

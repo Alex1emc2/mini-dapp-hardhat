@@ -19,6 +19,7 @@ This example project includes:
 | :------- | :------------------------------------------- | :--------------------------------------------------------------------------------------------------- |
 | Counter  | `0x59A1a623a04C09Ddb8A31fd0F278d7a31F2b730b` | [View on Etherscan](https://sepolia.etherscan.io/address/0x59A1a623a04C09Ddb8A31fd0F278d7a31F2b730b) |
 | Voting   | `0x1c7b65c84DAC04A4a5D7A6A5104Ac2DE2E811033` | [View on Etherscan](https://sepolia.etherscan.io/address/0x1c7b65c84DAC04A4a5D7A6A5104Ac2DE2E811033) |
+| Token    | `0xAc3eC069435607c1e8b9f7FC4A59a79D21D16386` | [View on Etherscan](https://sepolia.etherscan.io/address/0xAc3eC069435607c1e8b9f7FC4A59a79D21D16386) |
 
 ## Usage
 
