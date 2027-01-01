@@ -1,0 +1,49 @@
+{
+  "_format": "hh3-sol-build-info-1",
+  "id": "solc-0_8_28-ca068ba06450e7e2097f3360f307ff57681636e8",
+  "solcVersion": "0.8.28",
+  "solcLongVersion": "0.8.28+commit.7893614a",
+  "compilerType": "solc",
+  "toolVersions": {
+    "hardhat": "3.25.0"
+  },
+  "userSourceNameMap": {
+    "contracts/Voting.sol": "project/contracts/Voting.sol"
+  },
+  "input": {
+    "language": "Solidity",
+    "settings": {
+      "evmVersion": "cancun",
+      "optimizer": {
+        "enabled": true,
+        "runs": 200
+      },
+      "outputSelection": {
+        "*": {
+          "": [
+            "ast"
+          ],
+          "*": [
+            "abi",
+            "evm.bytecode.linkReferences",
+            "evm.bytecode.object",
+            "evm.bytecode.opcodes",
+            "evm.bytecode.sourceMap",
+            "evm.deployedBytecode.immutableReferences",
+            "evm.deployedBytecode.linkReferences",
+            "evm.deployedBytecode.object",
+            "evm.deployedBytecode.opcodes",
+            "evm.deployedBytecode.sourceMap",
+            "evm.methodIdentifiers"
+          ]
+        }
+      },
+      "remappings": []
+    },
+    "sources": {
+      "project/contracts/Voting.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.28;\r\n\r\n\r\ncontract Voting {\r\n  mapping(string => uint256) public votes;\r\n  mapping (address => bool) hasVoted;\r\n  string[] public candidates;\r\n  uint256 public allVotes;\r\n\r\n  constructor (string[] memory _candidates) {\r\n    candidates = _candidates;\r\n  }\r\n\r\n  function vote(string memory candidate) public {\r\n    require(!hasVoted[msg.sender], \"You already voted\");\r\n    hasVoted[msg.sender] = true;\r\n    votes[candidate] += 1;\r\n    allVotes += 1;\r\n  }\r\n\r\n  function getVotes(string memory candidate) public view returns (uint256) {\r\n    return votes[candidate];\r\n  }\r\n\r\n  function getAllCandidates() public view returns (string[] memory) {\r\n    return candidates;\r\n  }\r\n\r\n  function getAllVotes() public view returns (uint256) {\r\n    return allVotes;\r\n  }\r\n}"
+      }
+    }
+  }
+}
