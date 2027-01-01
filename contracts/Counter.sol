@@ -9,10 +9,6 @@ contract Counter {
         count += amount;
     }
 
-    function getCount() public view returns (uint256) {
-        return count;
-    }
-
     function decreament(uint256 amount) public {
         require(count >= amount, "The counter can't under 0");
         count -= amount;
